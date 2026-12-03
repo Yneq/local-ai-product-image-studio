@@ -1,0 +1,47 @@
+{
+  "3": {
+    "class_type": "KSampler",
+    "inputs": {
+      "cfg": 7,
+      "denoise": 1,
+      "latent_image": ["5", 0],
+      "model": ["4", 0],
+      "negative": ["7", 0],
+      "positive": ["6", 0],
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "seed": 20261204,
+      "steps": 20
+    }
+  },
+  "4": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {"ckpt_name": "v1-5-pruned-emaonly.safetensors"}
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {"batch_size": 1, "height": 512, "width": 512}
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["4", 1],
+      "text": "premium studio product photography, a minimal amber glass skincare serum bottle with a black dropper cap, centered on a warm beige stone pedestal, soft diffused window light, subtle natural shadows, elegant clean background, realistic glass reflections, commercial cosmetics advertising, sharp focus, high detail"
+    }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": ["4", 1],
+      "text": "text, watermark, logo, label text, extra objects, duplicate bottle, deformed bottle, distorted geometry, blurry, low quality, oversaturated"
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {"samples": ["3", 0], "vae": ["4", 2]}
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {"filename_prefix": "product_studio/first_product", "images": ["8", 0]}
+  }
+}
